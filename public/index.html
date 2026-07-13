@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FEDUSA Congress Registration</title><link rel="stylesheet" href="/styles.css"></head><body>
+ <header class="topbar">
+    <div class="brand">
+     <div class="logo">
+    <img src="assets/fedusa-logo.svg" alt="FEDUSA Logo" class="fedusa-logo">
+</div>
+      <div class="page-title">FEDUSA Congress Registration</div>
+    </div>
+    <div class="secure">🛡️ Secure Registration</div>
+  </header>
+<section class="hero-section" aria-label="Conference registration introduction">
+  <div class="hero-image" role="img" aria-label="Conference delegates networking"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-kicker">13-15 October 2026</span>
+    <h1>8th FEDUSA National Congress</h1>
+    <p>Radisson Blu OR Tambo Convention Centre (Johannesburg, South Africa)</p>
+    <a class="hero-cta" href="#form">Start registration</a>
+  </div>
+
+</section>
+
+<main class="registration-layout">
+<aside class="steps" aria-label="Registration steps"><div class="step done"><div class="step-number">1</div><div><h3>Affiliate Information</h3><p>Enter affiliate and primary contact details</p></div></div><div class="step active"><div class="step-number">2</div><div><h3>Delegate Registration</h3><p>Add delegates attending the conference</p></div></div><div class="step"><div class="step-number">3</div><div><h3>Review &amp; Submit</h3><p>Review the information and submit</p></div></div></aside>
+<form id="form" class="main-card">
+<section class="form-section"><h2 class="section-title">Step 1: Affiliate Information</h2><div class="affiliate-grid"><div><h3>Affiliate Details</h3><label>Affiliate Name *<select id="affiliate" required><option>NAPTOSA</option><option>SADTU</option><option>PSA</option><option>Other</option></select></label></div><div><h3>Primary Representative</h3><div class="form-grid"><label class="full">Full Name *<input id="primaryName" required></label><label class="full">Position / Role<input id="primaryRole"></label><label>Email Address *<input id="primaryEmail" type="email" required></label><label>Mobile Number *<input id="primaryPhone" required></label></div></div></div></section>
+<section class="form-section"><div class="section-head"><h2 class="section-title">Step 2: Delegate Registration</h2><button type="button" class="outline-btn" id="add">+ Add Delegate</button></div><div id="delegates"></div></section>
+<section class="form-section"><label><input type="checkbox" id="consent" required style="width:auto;display:inline-block;margin-right:8px">I confirm that the information is correct and may be used for conference administration, badges and check-in.</label><div id="success" class="success" style="display:none"></div><div id="error" class="error" style="display:none"></div></section>
+<div class="actions"><button class="primary-btn" type="submit">Submit Registration</button></div></form>
+<aside class="summary-card"><h2>Registration Summary</h2><h3>Affiliate</h3><div id="summaryAffiliate">NAPTOSA</div><h3>Primary Representative</h3><div id="summaryPrimaryName">Not entered</div><div id="summaryPrimaryEmail"></div><div id="summaryPrimaryPhone"></div><h3>Delegates (<span id="delegateCount">1</span>)</h3><div id="summaryDelegates"></div><div class="count-row"><span>Total Delegates</span><strong id="totalDelegates">1</strong></div><div class="privacy-box">🔒 Your information is secure and will only be used for conference registration, badge printing and event check-in.</div></aside>
+</main>
+<template id="delegateTemplate"><article class="delegate"><div class="delegate-head"><h3>Delegate</h3><button type="button" class="remove-btn remove">Remove</button></div><div class="delegate-grid"><div><label>Full Name *<input class="name" required></label><label>Job Title<input class="title"></label><label>Email Address *<input class="email" type="email" required></label><label>Mobile Number *<input class="phone" required></label></div><div><label>Dietary Requirements *<select class="diet"><option>None</option><option>Vegetarian</option><option>Vegan</option><option>Halal</option><option>Kosher</option><option>Other</option></select></label><label>Accessibility Requirements<textarea class="access"></textarea></label><label>Shirt / Jacket Size *<select class="size" required><option value="">Select Size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option></select></label><label>Voting Member? *<select class="voting"><option value="No">No</option><option value="Yes">Yes</option></select></label></div><div><label>Upload Headshot *<input class="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label><div class="photo-preview">Photo preview</div></div></div></article></template>
+<script src="/app.js"></script></body></html>

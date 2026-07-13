@@ -1,0 +1,32 @@
+[build]
+  command = "npm run build"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/register"
+  to = "/.netlify/functions/register"
+  status = 200
+
+[[redirects]]
+  from = "/api/delegates"
+  to = "/.netlify/functions/delegates"
+  status = 200
+
+[[redirects]]
+  from = "/api/checkin"
+  to = "/.netlify/functions/checkin"
+  status = 200
+
+[[redirects]]
+  from = "/api/export"
+  to = "/.netlify/functions/export"
+  status = 200
+
+[[redirects]]
+  from = "/api/asset/*"
+  to = "/.netlify/functions/asset?key=:splat"
+  status = 200

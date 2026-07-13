@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delegate Check-in</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header><h1>FEDUSA Delegate Check-in</h1><div class="nav"><a href="/admin.html">Admin</a></div></header>
+<main class="wrap scanner-box"><section class="card"><h2>Scan or enter delegate QR value</h2><p>Most USB and Bluetooth QR scanners type the QR value into the field below and press Enter.</p><label>Admin PIN</label><input id="pin" type="password"><br><br><label>QR Value</label><input id="code" autofocus placeholder="Scan delegate badge QR"><div class="actions" style="margin-top:16px"><button id="check" class="btn primary">Check In</button></div><div id="result"></div></section></main>
+<script>
+const pin=document.querySelector("#pin"),code=document.querySelector("#code"),result=document.querySelector("#result");pin.value=sessionStorage.adminPin||"";
+async function check(){sessionStorage.adminPin=pin.value;const r=await fetch("/api/checkin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pin:pin.value,code:code.value.trim()})});const d=await r.json();result.className="result";if(r.ok){result.style.background="#eaf8ee";result.style.color="#127436";result.textContent=`Checked in: ${d.delegate.fullName} (${d.delegate.affiliate})`;code.value="";code.focus()}else{result.style.background="#fff0f0";result.style.color="#a92323";result.textContent=d.error||"Check-in failed"}}
+document.querySelector("#check").onclick=check;code.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+</script></body></html>

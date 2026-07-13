@@ -1,0 +1,18 @@
+{
+  "name": "fedusa-netlify-event-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo \"No frontend build required\""
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0",
+    "exceljs": "^4.4.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "netlify-cli": "^23.0.0"
+  }
+}
